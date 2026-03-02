@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "apps": [
+    {
+      "name": "my-app",
+      "displayName": "My App",
+      "composePath": "/opt/apps/my-app",
+      "composeFile": null,
+      "serviceName": "my-app",
+      "domains": ["myapp.example.com"],
+      "port": 3000,
+      "usesSharedDb": true,
+      "type": "proxy",
+      "containers": ["my-app-web"],
+      "dependsOnDatabases": true,
+      "registeredAt": "2026-01-01T00:00:00.000Z"
+    }
+  ],
+  "infrastructure": {
+    "databases": {
+      "serviceName": "docker-databases",
+      "composePath": "/opt/docker-databases"
+    },
+    "nginx": {
+      "configPath": "/etc/nginx"
+    }
+  }
+}
